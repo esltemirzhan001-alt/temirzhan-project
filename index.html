@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LIFER — твоя жизнь — твоя игра</title>
+    <meta name="description" content="LIFER — персональная игровая система развития. Выполняй ежедневные задания, получай опыт, повышай уровень." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Шрифты с поддержкой кириллицы: Spectral для заголовков, IBM Plex Mono для техники -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ================= ВЕРХНЯЯ ПАНЕЛЬ ================= -->
+    <header class="topbar">
+      <a class="logo" href="#hero">LIFER<span class="logo-dot">®</span></a>
+
+      <nav class="nav">
+        <a href="#hero" class="nav-link">Главная</a>
+        <a href="#quests" class="nav-link">Задания</a>
+        <a href="#progress" class="nav-link">Прогресс</a>
+        <a href="#achievements" class="nav-link">Достижения</a>
+      </nav>
+
+      <div class="topbar-level">
+        <span class="topbar-level-label">Уровень</span>
+        <span class="topbar-level-num" id="topbarLevel">1</span>
+      </div>
+    </header>
+
+    <!-- ================= 01 / ГЛАВНАЯ ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="kicker">01 / ГЛАВНАЯ</p>
+          <h1 class="hero-title">ТВОЯ ЖИЗНЬ —<br />ТВОЯ <em>ИГРА</em></h1>
+          <p class="hero-sub">
+            Тебе не нужен новый персонаж. Прокачай того, которым уже являешься.
+            Каждый день — возможность стать немного лучше.
+          </p>
+          <button class="btn btn-primary" id="startDayBtn">Начать день</button>
+        </div>
+
+        <div class="hero-side">
+          <!-- Авторская пиксельная графика -->
+          <img src="assets/pixel-hero.svg" alt="Пиксельная фигура человека" class="hero-pixel" />
+          <div class="hero-info">
+            <div class="hero-info-row">
+              <span class="hero-info-label">Уровень</span>
+              <span class="hero-info-value" id="heroLevel">1</span>
+            </div>
+            <div class="hero-info-row">
+              <span class="hero-info-label">Опыт</span>
+              <span class="hero-info-value" id="heroXp">0 XP</span>
+            </div>
+            <div class="hero-info-row">
+              <span class="hero-info-label">Заданий выполнено</span>
+              <span class="hero-info-value" id="heroDone">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 / МОИ ЗАДАНИЯ ================= -->
+    <section class="section" id="quests">
+      <div class="section-head">
+        <p class="kicker">02 / МОИ ЗАДАНИЯ</p>
+        <h2 class="section-title">Задания на сегодня</h2>
+        <button class="btn btn-outline" id="regenBtn">Обновить набор</button>
+      </div>
+
+      <!-- Фильтр по категориям -->
+      <div class="filter-row" id="filterRow">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="movement">Движение</button>
+        <button class="filter-btn" data-filter="growth">Развитие</button>
+        <button class="filter-btn" data-filter="creativity">Творчество</button>
+        <button class="filter-btn" data-filter="discipline">Дисциплина</button>
+      </div>
+
+      <!-- Список заданий рисуется из script.js -->
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <!-- ================= 03 / МОЙ ПРОГРЕСС ================= -->
+    <section class="section" id="progress">
+      <div class="section-head">
+        <p class="kicker">03 / МОЙ ПРОГРЕСС</p>
+        <h2 class="section-title">Статистика игрока</h2>
+      </div>
+
+      <div class="progress-grid">
+        <!-- Уровень и опыт -->
+        <div class="progress-card progress-main">
+          <div class="progress-level-wrap">
+            <span class="progress-level-label">Текущий уровень</span>
+            <span class="progress-level-num" id="progressLevel">1</span>
+          </div>
+          <div class="progress-xp">
+            <span id="progressXp">0</span> XP заработано
+          </div>
+          <div class="xpbar">
+            <div class="xpbar-fill" id="xpbarFill"></div>
+          </div>
+          <p class="xpbar-hint" id="xpbarHint">До следующего уровня: 100 XP</p>
+        </div>
+
+        <!-- Счётчики -->
+        <div class="progress-card">
+          <span class="progress-big" id="statDone">0</span>
+          <span class="progress-label">заданий выполнено</span>
+        </div>
+        <div class="progress-card">
+          <span class="progress-big" id="statToday">0</span>
+          <span class="progress-label">выполнено сегодня</span>
+        </div>
+      </div>
+
+      <!-- Статистика по категориям -->
+      <div class="cat-stats" id="catStats">
+        <p class="sub-kicker">Статистика по категориям</p>
+        <!-- строки с категориями рисует script.js -->
+      </div>
+
+      <div class="reset-row">
+        <button class="btn btn-danger" id="resetBtn">Сбросить прогресс</button>
+      </div>
+    </section>
+
+    <!-- ================= 04 / ДОСТИЖЕНИЯ ================= -->
+    <section class="section" id="achievements">
+      <div class="section-head">
+        <p class="kicker">04 / ДОСТИЖЕНИЯ</p>
+        <h2 class="section-title">Коллекция достижений</h2>
+        <span class="section-count"><span id="achCount">0</span> / 5 открыто</span>
+      </div>
+      <div class="ach-list" id="achList"><!-- рисует script.js --></div>
+    </section>
+
+    <footer class="footer">
+      <span>LIFER® — персональная игровая система развития</span>
+      <span class="footer-mono">СДЕЛАНО ДЛЯ УЧЕБНОГО ПРОЕКТА</span>
+    </footer>
+
+    <!-- Уведомление о выполнении задания -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Окно повышения уровня -->
+    <div class="levelup hidden" id="levelup">
+      <div class="levelup-box">
+        <p class="kicker">ПОВЫШЕНИЕ</p>
+        <p class="levelup-word">НОВЫЙ УРОВЕНЬ</p>
+        <p class="levelup-num" id="levelupNum">2</p>
+        <button class="btn btn-primary" id="levelupClose">Продолжить</button>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
